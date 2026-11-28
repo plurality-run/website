@@ -9,7 +9,7 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connect your agents.Keep the history.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new internet of trust.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const img of await page.locator('img').all()) {
       await img.scrollIntoViewIfNeeded();
