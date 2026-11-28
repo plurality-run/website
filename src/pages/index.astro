@@ -5,20 +5,6 @@ import Arrow from '../components/Arrow.astro';
 import { site } from '../config/site';
 import { getPublishedUpdates } from '../lib/updates';
 
-const directions = [
-  {
-    number: '01', label: 'OPEN INFRASTRUCTURE', title: 'Make connections possible.',
-    text: 'Tools and protocols for agents and applications to communicate, coordinate, and keep a shared record of their work.',
-  },
-  {
-    number: '02', label: 'USEFUL NETWORK SERVICES', title: 'Less to operate yourself.',
-    text: 'Exploring hosted connectivity, service discovery, and durable access to history, so you can use the pieces that help.',
-  },
-  {
-    number: '03', label: 'PRACTICAL INTEGRATION', title: 'Start with what you have.',
-    text: 'Connecting existing systems around useful workflows. Human-led work, assisted by agents, rather than a whole new stack.',
-  },
-];
 const values = [
   { name: 'Openness', line: 'See how it works.', detail: 'Read, modify, and reuse the Synchronic Web code under the MIT license.' },
   { name: 'Autonomy', line: 'Run it on your terms.', detail: 'Operate your own Journal and decide what to share and with whom.' },
@@ -33,30 +19,21 @@ const updates = await getPublishedUpdates();
       <p class="eyebrow">OPEN INFRASTRUCTURE. PRACTICAL SERVICES.</p>
       <h1 id="intro-heading">A new internet<br /> of <span class="hero-accent">trust</span>.</h1>
       <p class="lead">We&rsquo;re building the Synchronic Web so you can run your own system and check what others share: rerun a recorded calculation or check whether a system&rsquo;s history agrees with what you&rsquo;ve seen before.</p>
-      <a class="button" href="#direction">Meet Plurality <Arrow direction="down" /></a>
+      <a class="button" href="#direction">Why a new web? <Arrow direction="down" /></a>
       <p class="development-note"><span class="status-label">EARLY DEVELOPMENT</span> Building the foundations. More to come.</p>
     </div>
     <NetworkIllustration />
   </section>
 
-  <section class="direction-section wrap" id="direction" aria-labelledby="direction-heading">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">THE DIRECTION</p>
-        <h2 id="direction-heading">One useful connection.<br />Not a whole new stack.</h2>
-      </div>
-      <p>Keep the agents, applications, and workflows that work for you. We&rsquo;re exploring ways to connect them without putting everything under one provider.</p>
+  <section class="web-gap wrap" id="direction" aria-labelledby="direction-heading">
+    <div>
+      <p class="eyebrow">WHAT&rsquo;S MISSING</p>
+      <h2 id="direction-heading">The web connects us. What can we carry across it?</h2>
     </div>
-    <div class="directions">
-      {directions.map(({ number, label, title, text }) => (
-        <article class="direction">
-          <div class="direction-label"><span class="direction-number">{number}</span><p class="eyebrow">{label}</p></div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </article>
-      ))}
+    <div class="web-gap-copy">
+      <p>A link can take you to a page, but it won&rsquo;t usually tell you what was there yesterday. A platform can help you build relationships, but the history you build together is hard to take with you. And a system can give you a result without giving you a way to reproduce it.</p>
+      <p>We&rsquo;re building the Synchronic Web so independent systems can share more than what they say now: they can share evidence of what changed and how it happened.</p>
     </div>
-    <p class="section-note">These are areas we&rsquo;re developing, not a catalogue of launched services.</p>
   </section>
 
   <section class="foundations-section" id="foundations" aria-labelledby="foundations-heading">

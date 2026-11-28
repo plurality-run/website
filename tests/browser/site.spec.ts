@@ -15,9 +15,9 @@ for (const width of [320, 375, 768, 1280, 1440]) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
-    await page.getByRole('link', { name: 'Meet Plurality' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Why a new web?' }).click();
     await expect(page).toHaveURL(/#direction$/);
-    await expect(page.getByRole('heading', { name: /One useful connection\.\s*Not a whole new stack\./ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The web connects us. What can we carry across it?' })).toBeInViewport();
     expect(errors).toEqual([]);
     // No embedded frames yet; an in-page scan avoids an unnecessary second context.
     await expect(page.locator('iframe')).toHaveCount(0);
