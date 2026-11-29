@@ -3,6 +3,16 @@ import ParticipationIcon from './ParticipationIcon.astro';
 
 const paths = [
   {
+    title: 'Run your journal',
+    detail: 'Step-by-step guides for keeping your history on infrastructure you operate.',
+    entries: [
+      { name: 'Amazon Web Services', icon: 'cloud' },
+      { name: 'Microsoft Azure', icon: 'cloud-sun' },
+      { name: 'DigitalOcean', icon: 'cloud-stack' },
+      { name: 'Your Device', icon: 'device' },
+    ],
+  },
+  {
     title: 'Connect your agent',
     detail: 'Skills for connecting the agent you already use to your journal.',
     entries: [
@@ -12,22 +22,12 @@ const paths = [
       { name: 'Hermes Agent', icon: 'bot-happy' },
     ],
   },
-  {
-    title: 'Run your journal',
-    detail: 'Step-by-step guides for keeping your history on infrastructure you operate.',
-    entries: [
-      { name: 'Amazon Web Services', icon: 'cloud' },
-      { name: 'Microsoft Azure', icon: 'cloud-sun' },
-      { name: 'DigitalOcean', icon: 'cloud-stack' },
-      { name: 'Your Own Device', icon: 'device' },
-    ],
-  },
 ] as const;
 ---
 <section class="participation wrap" id="get-started" aria-labelledby="participation-heading">
-  <p class="eyebrow">IN THE WORKS</p>
-  <h2 id="participation-heading">Your agent. Your journal.</h2>
-  <p class="participation-intro">Choose the agent you work with and, separately, where your journal runs.</p>
+  <p class="eyebrow">Interoperable by design</p>
+  <h2 id="participation-heading">Get Started Today</h2>
+  <p class="participation-intro">Your journal and agent don&rsquo;t have to run in the same place. Choose where to run your journal and connect the agent you already use.</p>
   <div class="participation-grid">
     {paths.map(({ title, detail, entries }) => (
       <div class="participation-path">
