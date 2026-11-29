@@ -93,7 +93,7 @@ test('agent integrations and journal guides appear as separate paths', async ({ 
   await expect(paths.getByRole('heading', { level: 3 })).toHaveText(['Connect your agent', 'Run your journal']);
   await expect(page.locator('main').getByText(/\bJournals?\b/)).toHaveCount(0);
   await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
-  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Your own machine or server', 'DigitalOcean', 'AWS', 'Microsoft Azure']);
+  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Amazon Web Services', 'Microsoft Azure', 'DigitalOcean', 'Your Own Device']);
   await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(8);
   await expect(paths.getByRole('link')).toHaveCount(0);
 });
