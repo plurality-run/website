@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import NetworkIllustration from '../components/NetworkIllustration.astro';
+import ParticipationPaths from '../components/ParticipationPaths.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../config/site';
 import { getPublishedUpdates } from '../lib/updates';
@@ -49,6 +50,8 @@ const updates = await getPublishedUpdates();
       </div>
     </div>
   </section>
+
+  <ParticipationPaths />
 
   <section class="values-section wrap" id="values" aria-labelledby="values-heading">
     <h2 id="values-heading">Our values.</h2>

@@ -87,6 +87,16 @@ test('Workers serves security headers and a real custom 404', async ({ request }
   expect(await missing.text()).toContain('<h1>A connection<br>not quite made.</h1>');
 });
 
+test('planned agent integrations and Journal guides appear as separate paths', async ({ page }) => {
+  await page.goto('/');
+  const paths = page.getByRole('region', { name: 'Your agent. Your Journal.' });
+  await expect(paths.getByRole('heading', { level: 3 })).toHaveText(['Connect your agent', 'Run your Journal']);
+  await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
+  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Your own machine or server', 'DigitalOcean', 'AWS', 'Microsoft Azure']);
+  await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(8);
+  await expect(paths.getByRole('link')).toHaveCount(0);
+});
+
 test('values appear in the agreed order before signup', async ({ page }) => {
   await page.goto('/');
   const values = page.getByRole('region', { name: 'Our values.' });
