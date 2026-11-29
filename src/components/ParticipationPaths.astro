@@ -1,26 +1,28 @@
 ---
+import ParticipationIcon from './ParticipationIcon.astro';
+
 const paths = [
   {
     title: 'Connect your agent',
     detail: 'Skills for connecting the agent you already use to your journal.',
     entries: [
-      { name: 'Claude Code', mark: 'CC' },
-      { name: 'Codex', mark: 'CX' },
-      { name: 'OpenClaw', mark: 'OC' },
-      { name: 'Hermes Agent', mark: 'HA' },
+      { name: 'Claude Code', icon: 'bot-spark' },
+      { name: 'Codex', icon: 'bot-visor' },
+      { name: 'OpenClaw', icon: 'bot-round' },
+      { name: 'Hermes Agent', icon: 'bot-happy' },
     ],
   },
   {
     title: 'Run your journal',
     detail: 'Step-by-step guides for keeping your history on infrastructure you operate.',
     entries: [
-      { name: 'Amazon Web Services', mark: 'AWS' },
-      { name: 'Microsoft Azure', mark: 'AZ' },
-      { name: 'DigitalOcean', mark: 'DO' },
-      { name: 'Your Own Device', mark: '01' },
+      { name: 'Amazon Web Services', icon: 'cloud' },
+      { name: 'Microsoft Azure', icon: 'cloud-sun' },
+      { name: 'DigitalOcean', icon: 'cloud-stack' },
+      { name: 'Your Own Device', icon: 'device' },
     ],
   },
-];
+] as const;
 ---
 <section class="participation wrap" id="get-started" aria-labelledby="participation-heading">
   <p class="eyebrow">IN THE WORKS</p>
@@ -32,9 +34,9 @@ const paths = [
         <h3>{title}</h3>
         <p>{detail}</p>
         <ul role="list">
-          {entries.map(({ name, mark }) => (
+          {entries.map(({ name, icon }) => (
             <li>
-              <span class="path-mark" aria-hidden="true">{mark}</span>
+              <span class="path-mark" aria-hidden="true"><ParticipationIcon kind={icon} /></span>
               <span class="path-name">{name}</span>
               <span class="path-status">Coming soon</span>
             </li>
@@ -55,7 +57,7 @@ const paths = [
   .participation-path > p { margin-top: var(--space-1); color: var(--color-muted); max-width: 28rem; }
   ul { padding: 0; margin: var(--space-3) 0 0; list-style: none; border-top: 1px solid var(--color-line); }
   li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-bottom: 1px solid var(--color-line); }
-  .path-mark { display: grid; place-items: center; width: 2.25rem; min-height: 2.25rem; border-radius: var(--radius-small); background: var(--color-selection); font-size: 0.7rem; font-weight: 600; }
+  .path-mark { display: grid; place-items: center; width: 2.25rem; min-height: 2.25rem; border-radius: var(--radius-small); background: var(--color-selection); }
   .participation-path:nth-child(2) .path-mark { background: var(--color-rose-soft); }
   .path-name { font-weight: 600; line-height: 1.2; }
   .path-status { color: var(--color-muted); font-size: var(--text-small); white-space: nowrap; }
