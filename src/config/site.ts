@@ -12,7 +12,7 @@ export const site = {
   },
   social: { xHandle: '@plurality_run', image: '/brand/social-card.png' },
   navigation: [
-    { label: 'The direction', href: '/#direction' },
+    { label: 'Why a new web?', href: '/#direction' },
     { label: 'Open foundations', href: '/#foundations' },
   ],
 } as const;

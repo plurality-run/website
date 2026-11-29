@@ -9,15 +9,15 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connect your agents.Keep the history.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new internet of trust.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const img of await page.locator('img').all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
-    await page.getByRole('link', { name: 'Meet Plurality' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Why a new web?' }).click();
     await expect(page).toHaveURL(/#direction$/);
-    await expect(page.getByRole('heading', { name: /One useful connection\.\s*Not a whole new stack\./ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The web can be so much more.' })).toBeInViewport();
     expect(errors).toEqual([]);
     // No embedded frames yet; an in-page scan avoids an unnecessary second context.
     await expect(page.locator('iframe')).toHaveCount(0);
