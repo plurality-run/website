@@ -24,9 +24,19 @@ const { kind } = Astro.props;
   </>}
   {kind.startsWith('cloud') && <>
     <path d="M7 16h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8 9.7a3.2 3.2 0 1 0-1 6.3Z" />
-    {kind === 'cloud' && <path d="M10 12.5h.01m4 0h.01" stroke-width="2" />}
-    {kind === 'cloud-sun' && <path d="M19 4v1.5m-2.5 1H15m6.5 0H23" />}
-    {kind === 'cloud-stack' && <path d="M8 19h8m-6 2.5h4" />}
+    {kind === 'cloud' && <>
+      <path d="M9 11.5h.01m6 0h.01" stroke-width="1.8" />
+      <path d="M10.5 13.4q1.5 1.6 3 0" stroke-width="1.1" />
+    </>}
+    {kind === 'cloud-sun' && <>
+      <path d="M19 4v1.5m-2.5 1H15m6.5 0H23" />
+      <path d="M8.5 11.8q1-1.6 2 0m3 0q1-1.6 2 0m-5 1.7q1.5 1.6 3 0" stroke-width="1.1" />
+    </>}
+    {kind === 'cloud-stack' && <>
+      <path d="M8 19h8m-6 2.5h4" />
+      <path d="M9 11.5h.01m6 0h.01" stroke-width="1.8" />
+      <circle cx="12" cy="13.6" r="0.8" stroke-width="1.1" />
+    </>}
   </>}
   {kind === 'device' && <>
     <rect x="5" y="5" width="14" height="11" rx="2" />
