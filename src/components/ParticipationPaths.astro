@@ -2,7 +2,7 @@
 const paths = [
   {
     title: 'Connect your agent',
-    detail: 'Keep the agent you already use. We plan to start with skills for working with a Journal.',
+    detail: 'Skills for connecting the agent you already use to your journal.',
     entries: [
       { name: 'Claude Code', mark: 'CC' },
       { name: 'Codex', mark: 'CX' },
@@ -11,8 +11,8 @@ const paths = [
     ],
   },
   {
-    title: 'Run your Journal',
-    detail: 'Keep your history on infrastructure you operate. We plan to start with step-by-step setup guides.',
+    title: 'Run your journal',
+    detail: 'Step-by-step guides for keeping your history on infrastructure you operate.',
     entries: [
       { name: 'Your own machine or server', mark: '01' },
       { name: 'DigitalOcean', mark: 'DO' },
@@ -24,8 +24,8 @@ const paths = [
 ---
 <section class="participation wrap" id="get-started" aria-labelledby="participation-heading">
   <p class="eyebrow">IN THE WORKS</p>
-  <h2 id="participation-heading">Your agent. Your Journal.</h2>
-  <p class="participation-intro">Choose the agent you work with and, separately, where your Journal runs.</p>
+  <h2 id="participation-heading">Your agent. Your journal.</h2>
+  <p class="participation-intro">Choose the agent you work with and, separately, where your journal runs.</p>
   <div class="participation-grid">
     {paths.map(({ title, detail, entries }) => (
       <div class="participation-path">
