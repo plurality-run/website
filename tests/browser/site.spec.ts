@@ -9,7 +9,7 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new internet of trust.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new internet of trust');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const img of await page.locator('img').all()) {
       await img.scrollIntoViewIfNeeded();
@@ -17,7 +17,7 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     }
     await page.locator('.hero').getByRole('link', { name: 'Why a new web?' }).click();
     await expect(page).toHaveURL(/#direction$/);
-    await expect(page.getByRole('heading', { name: 'The web can be so much more.' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'The web can be so much more' })).toBeInViewport();
     expect(errors).toEqual([]);
     // No embedded frames yet; an in-page scan avoids an unnecessary second context.
     await expect(page.locator('iframe')).toHaveCount(0);
@@ -87,11 +87,23 @@ test('Workers serves security headers and a real custom 404', async ({ request }
   expect(await missing.text()).toContain('<h1>A connection<br>not quite made.</h1>');
 });
 
+test('agent integrations and journal guides appear as separate paths', async ({ page }) => {
+  await page.goto('/');
+  const paths = page.getByRole('region', { name: 'Get Started Today' });
+  await expect(paths.locator('.eyebrow')).toHaveCount(0);
+  await expect(paths.getByRole('heading', { level: 3 })).toHaveText(['Run your journal', 'Connect your agent']);
+  await expect(page.locator('main').getByText(/\bJournals?\b/)).toHaveCount(0);
+  await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Amazon Web Services', 'Microsoft Azure', 'DigitalOcean', 'Your Device']);
+  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
+  await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(8);
+  await expect(paths.getByRole('link')).toHaveCount(0);
+});
+
 test('values appear in the agreed order before signup', async ({ page }) => {
   await page.goto('/');
-  const values = page.getByRole('region', { name: 'Our values.' });
+  const values = page.getByRole('region', { name: 'Our values' });
   await expect(values.getByRole('heading', { level: 3 })).toHaveText(['Openness', 'Autonomy', 'Invention', 'Pluralism']);
-  await expect(page.locator('main > section').filter({ has: page.locator('#values-heading, #signup-heading') }).getByRole('heading', { level: 2 })).toHaveText(['Our values.', 'Get Plurality updates.']);
+  await expect(page.locator('main > section').filter({ has: page.locator('#values-heading, #signup-heading') }).getByRole('heading', { level: 2 })).toHaveText(['Our values', 'Get Plurality updates']);
 });
 
 test('signup validates input and posts only to Buttondown without JavaScript', async ({ browser }) => {
