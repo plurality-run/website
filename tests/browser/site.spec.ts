@@ -90,7 +90,7 @@ test('Workers serves security headers and a real custom 404', async ({ request }
 test('agent integrations and journal guides appear as separate paths', async ({ page }) => {
   await page.goto('/');
   const paths = page.getByRole('region', { name: 'Get Started Today' });
-  await expect(paths.getByText('Interoperable by design', { exact: true })).toBeVisible();
+  await expect(paths.locator('.eyebrow')).toHaveCount(0);
   await expect(paths.getByRole('heading', { level: 3 })).toHaveText(['Run your journal', 'Connect your agent']);
   await expect(page.locator('main').getByText(/\bJournals?\b/)).toHaveCount(0);
   await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Amazon Web Services', 'Microsoft Azure', 'DigitalOcean', 'Your Device']);
