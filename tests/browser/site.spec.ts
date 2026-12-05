@@ -99,13 +99,20 @@ test('agent integrations and journal guides appear as separate paths', async ({ 
   await expect(paths.getByRole('link')).toHaveCount(0);
 });
 
-test('the journal directory shows examples without live access links', async ({ page }) => {
+test('the application directory links to five coming-soon concepts', async ({ page }) => {
   await page.goto('/');
-  const directory = page.getByRole('table', { name: 'Explore journals' });
-  await expect(directory.getByRole('columnheader')).toHaveText(['Name', 'What to try', 'Access']);
-  await expect(directory.getByRole('rowheader')).toHaveText(['Release Log', 'Reproducible Examples', 'Shared Project Log']);
-  await expect(directory.getByText('Coming soon', { exact: true })).toHaveCount(3);
-  await expect(directory.getByRole('link')).toHaveCount(0);
+  const directory = page.getByRole('table', { name: 'Explore applications' });
+  await expect(directory.getByRole('columnheader')).toHaveText(['Application', 'What you can do', 'Status']);
+  const names = ['Code Commons', 'Linked Notes', 'Open Feeds', 'Forecast Exchange', 'Open Galleries'];
+  await expect(directory.getByRole('link')).toHaveText(names);
+  await expect(directory.getByText('Coming soon', { exact: true })).toHaveCount(5);
+  for (const name of names) {
+    await directory.getByRole('link', { name, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expect(page.getByText('Coming soon', { exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Back to applications' }).click();
+    await expect(page).toHaveURL(/#applications$/);
+  }
 });
 
 test('values appear in the agreed order before signup', async ({ page }) => {

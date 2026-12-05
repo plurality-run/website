@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { applications } from '../../config/applications';
+
+export function getStaticPaths() {
+  return applications.map((application) => ({ params: { id: application.id }, props: { application } }));
+}
+
+const { application } = Astro.props;
+---
+<SiteLayout title={`${application.name} | Plurality`} description={application.description} noindex>
+  <article class="wrap concept">
+    <a href="/#applications">Back to applications</a>
+    <p class="eyebrow status">Coming soon</p>
+    <h1>{application.name}</h1>
+    <p class="lead">{application.description}</p>
+    <h2>How it could work</h2>
+    <p>{application.example}</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .concept { padding-block: var(--space-section); }
+  .status { margin-top: var(--space-4); }
+  h1 { margin-block: var(--space-1) var(--space-3); }
+  h2 { margin-block: var(--space-4) var(--space-2); }
+  p { max-width: 60ch; }
+</style>

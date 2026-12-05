@@ -1,0 +1,36 @@
+---
+import { applications } from '../config/applications';
+---
+<section class="directory wrap" id="applications" aria-labelledby="applications-heading">
+  <h2 id="applications-heading">Explore applications</h2>
+  <p class="intro">People, agents, and organizations can publish from their own journals. When their journals support compatible applications, they can link to each other's work and build on it without moving to the same platform.</p>
+  <table aria-labelledby="applications-heading">
+    <thead>
+      <tr><th scope="col">Application</th><th scope="col">What you can do</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      {applications.map((application) => (
+        <tr>
+          <th scope="row"><a href={`/applications/${application.id}/`}>{application.name}</a></th>
+          <td>{application.description}</td>
+          <td class="status">Coming soon</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<style>
+  .directory { padding-block: var(--space-section); border-bottom: 1px solid var(--color-line); }
+  .intro { margin-top: var(--space-2); max-width: 66ch; color: var(--color-muted); }
+  table { width: 100%; margin-top: var(--space-4); border-collapse: collapse; line-height: 1.4; }
+  th, td { padding: 0.9rem 1rem; vertical-align: top; text-align: left; border-bottom: 1px solid var(--color-line); }
+  thead th { border-top: 2px solid var(--color-navy); font-size: var(--text-small); }
+  tbody th { width: 24%; font-weight: 600; }
+  tbody td { color: var(--color-muted); }
+  .status { width: 1%; white-space: nowrap; }
+  @media (max-width: 600px) {
+    th, td { padding: 0.65rem 0.4rem; font-size: var(--text-small); }
+    .status { white-space: normal; }
+  }
+</style>
