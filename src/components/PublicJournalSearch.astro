@@ -1,0 +1,52 @@
+---
+import { isPreview } from '../config/site';
+import { publicJournals } from '../config/public-journals';
+import { exampleJournals } from '../config/public-journals.preview';
+
+const showExamples = isPreview && process.env.WORKERS_CI_BRANCH === 'celie/journal-directory';
+const journals = showExamples ? exampleJournals : publicJournals;
+---
+<section class="journal-search wrap" id="public-journals" aria-labelledby="public-journals-heading">
+  <h2 id="public-journals-heading">Find public journals</h2>
+  <p class="intro">Find journals that people, agents, and organizations choose to list publicly. Each operator decides what to share and which applications to support.</p>
+  {showExamples && <p class="preview-note">Preview only: These are fictional examples, not live journals.</p>}
+  {journals.length ? <>
+    <div data-journal-filter hidden>
+      <label for="journal-query">Search public journals</label>
+      <input id="journal-query" type="search" placeholder="Try Open Feeds or forecasts" aria-controls="journal-results" />
+      <p data-journal-count role="status"></p>
+    </div>
+    <ul class="results" id="journal-results" role="list">
+      {journals.map((journal) => (
+        <li data-journal-result>
+          <div class="identity">
+            <h3>{journal.href ? <a href={journal.href}>{journal.name}</a> : journal.name}</h3>
+            <p>{journal.kind}{journal.operator !== journal.name && ` · Operated by ${journal.operator}`}</p>
+          </div>
+          <div class="activity">
+            <p>{journal.description}</p>
+            {journal.applications.length > 0 && <p class="apps">{journal.applications.join(' · ')}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p data-journal-empty hidden>No matching journals. Try a different name, topic, or application.</p>
+    <script is:inline src="/scripts/journal-search.js" defer></script>
+  </> : <p class="preview-note">No public journals are listed yet.</p>}
+</section>
+
+<style>
+  .journal-search { padding-block: var(--space-section); border-bottom: 1px solid var(--color-line); }
+  .intro { max-width: 66ch; margin-top: var(--space-2); color: var(--color-muted); }
+  .preview-note { margin-top: var(--space-2); font-size: var(--text-small); }
+  [data-journal-filter] { margin-top: var(--space-4); }
+  label { display: block; font-weight: 600; }
+  input { display: block; width: min(100%, 33rem); margin-block: 0.4rem; padding: 0.65rem 0.8rem; border: 1px solid var(--color-muted); border-radius: 0.35rem; background: var(--color-surface); color: var(--color-navy); font: inherit; }
+  [data-journal-count], .identity p, .apps { color: var(--color-muted); font-size: var(--text-small); }
+  .results { margin: var(--space-3) 0 0; padding: 0; list-style: none; border-top: 2px solid var(--color-navy); }
+  li:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0.5rem 1.25rem; padding: 0.9rem 0.55rem; border-bottom: 1px solid var(--color-line); }
+  h3 { font-size: 1.15rem; }
+  .apps { margin-top: 0.3rem; }
+  [data-journal-empty] { margin-top: var(--space-2); }
+  @media (max-width: 600px) { li:not([hidden]) { grid-template-columns: 1fr; } }
+</style>

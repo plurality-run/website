@@ -55,7 +55,13 @@ test('metadata, social image, and crawler files are present', async ({ page, req
   const image = await request.get('/brand/social-card.png');
   expect(image.ok()).toBe(true);
   expect(image.headers()['content-type']).toContain('image/png');
-  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://plurality.run/sitemap.xml');
+  const robots = await (await request.get('/robots.txt')).text();
+  if (process.env.TEST_BUILD_BRANCH && process.env.TEST_BUILD_BRANCH !== 'main') {
+    expect(robots).toContain('Disallow: /');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  } else {
+    expect(robots).toContain('Sitemap: https://plurality.run/sitemap.xml');
+  }
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('<loc>https://plurality.run/</loc>');
   expect(sitemap).not.toContain('first-note');
@@ -151,14 +157,42 @@ test('signup validates input and posts only to Buttondown without JavaScript', a
   }
 });
 
-test('homepage needs no client JavaScript or third-party requests', async ({ browser }) => {
+test('public journal search filters preview examples and leaves production empty', async ({ page }) => {
+  await page.goto('/');
+  const section = page.getByRole('region', { name: 'Find public journals' });
+  if (process.env.TEST_BUILD_BRANCH !== 'celie/journal-directory') {
+    await expect(section.getByText('No public journals are listed yet.')).toBeVisible();
+    await expect(section.getByText('Juniper Studio')).toHaveCount(0);
+    return;
+  }
+  const query = section.getByRole('searchbox');
+  await expect(section.getByText(/fictional examples/)).toBeVisible();
+  await expect(section.getByRole('status')).toHaveText('5 journals');
+  await query.fill('OPEN FEEDS coding');
+  await expect(section.getByRole('listitem')).toHaveCount(1);
+  await expect(section.getByRole('heading', { name: 'Patchwork' })).toBeVisible();
+  await query.fill('Example Labs');
+  await expect(section.getByRole('status')).toHaveText('1 journal');
+  await query.fill('no-such-journal');
+  await expect(section.getByText(/No matching journals/)).toBeVisible();
+  await query.clear();
+  await expect(section.getByRole('listitem')).toHaveCount(5);
+});
+
+test('homepage remains usable without JavaScript and makes no third-party requests', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const origins = new Set<string>();
   page.on('request', (request) => origins.add(new URL(request.url()).origin));
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.locator('script')).toHaveCount(0);
+  const journals = page.getByRole('region', { name: 'Find public journals' });
+  await expect(journals.getByRole('searchbox')).toHaveCount(0);
+  if (process.env.TEST_BUILD_BRANCH === 'celie/journal-directory') {
+    await expect(journals.getByRole('listitem')).toHaveCount(5);
+  } else {
+    await expect(page.locator('script')).toHaveCount(0);
+  }
   expect([...origins]).toEqual(['http://127.0.0.1:4321']);
   await context.close();
 });

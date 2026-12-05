@@ -27,7 +27,7 @@ export default defineConfig({
     env: {
       ASTRO_TELEMETRY_DISABLED: '1', RAYON_NUM_THREADS: '2',
       WRANGLER_SEND_METRICS: 'false',
-      WORKERS_CI: '', WORKERS_CI_BRANCH: '', CF_PAGES_BRANCH: '',
+      WORKERS_CI: '', WORKERS_CI_BRANCH: process.env.TEST_BUILD_BRANCH || '', CF_PAGES_BRANCH: '',
     },
   },
 });
