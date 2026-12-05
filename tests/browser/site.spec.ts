@@ -99,6 +99,15 @@ test('agent integrations and journal guides appear as separate paths', async ({ 
   await expect(paths.getByRole('link')).toHaveCount(0);
 });
 
+test('the journal directory shows examples without live access links', async ({ page }) => {
+  await page.goto('/');
+  const directory = page.getByRole('table', { name: 'Explore journals' });
+  await expect(directory.getByRole('columnheader')).toHaveText(['Name', 'What to try', 'Access']);
+  await expect(directory.getByRole('rowheader')).toHaveText(['Release Log', 'Reproducible Examples', 'Shared Project Log']);
+  await expect(directory.getByText('Coming soon', { exact: true })).toHaveCount(3);
+  await expect(directory.getByRole('link')).toHaveCount(0);
+});
+
 test('values appear in the agreed order before signup', async ({ page }) => {
   await page.goto('/');
   const values = page.getByRole('region', { name: 'Our values' });
