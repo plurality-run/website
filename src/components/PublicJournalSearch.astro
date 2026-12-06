@@ -1,19 +1,19 @@
 ---
 import { isPreview } from '../config/site';
 import { publicJournals } from '../config/public-journals';
-import { exampleJournals } from '../config/public-journals.preview';
+import { proposedJournals } from '../config/public-journals.preview';
 
-const showExamples = isPreview && process.env.WORKERS_CI_BRANCH === 'celie/journal-directory';
-const journals = showExamples ? exampleJournals : publicJournals;
+const showProposed = isPreview && process.env.WORKERS_CI_BRANCH === 'celie/journal-directory';
+const journals = showProposed ? proposedJournals : publicJournals;
 ---
 <section class="journal-search wrap" id="public-journals" aria-labelledby="public-journals-heading">
   <h2 id="public-journals-heading">Find public journals</h2>
   <p class="intro">Find journals that people, agents, and organizations choose to list publicly. Each operator decides what to share and which applications to support.</p>
-  {showExamples && <p class="preview-note">Preview only: These are fictional examples, not live journals.</p>}
+  {showProposed && <p class="preview-note">Preview only: Proposed listings. Public journal links are not yet listed.</p>}
   {journals.length ? <>
     <div data-journal-filter hidden>
       <label for="journal-query">Search public journals</label>
-      <input id="journal-query" type="search" placeholder="Try Open Feeds or forecasts" aria-controls="journal-results" />
+      <input id="journal-query" type="search" placeholder="Search by name, type, or application" aria-controls="journal-results" />
       <p data-journal-count role="status"></p>
     </div>
     <ul class="results" id="journal-results" role="list">
@@ -21,12 +21,12 @@ const journals = showExamples ? exampleJournals : publicJournals;
         <li data-journal-result>
           <div class="identity">
             <h3>{journal.href ? <a href={journal.href}>{journal.name}</a> : journal.name}</h3>
-            <p>{journal.kind}{journal.operator !== journal.name && ` · Operated by ${journal.operator}`}</p>
+            <p>{journal.kind}{journal.operator && journal.operator !== journal.name && ` · Operated by ${journal.operator}`}</p>
           </div>
-          <div class="activity">
-            <p>{journal.description}</p>
+          {(journal.description || journal.applications.length > 0) && <div class="activity">
+            {journal.description && <p>{journal.description}</p>}
             {journal.applications.length > 0 && <p class="apps">{journal.applications.join(' · ')}</p>}
-          </div>
+          </div>}
         </li>
       ))}
     </ul>

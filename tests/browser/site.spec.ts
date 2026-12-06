@@ -157,26 +157,28 @@ test('signup validates input and posts only to Buttondown without JavaScript', a
   }
 });
 
-test('public journal search filters preview examples and leaves production empty', async ({ page }) => {
+test('public journal search filters proposed listings and leaves production empty', async ({ page }) => {
   await page.goto('/');
   const section = page.getByRole('region', { name: 'Find public journals' });
   if (process.env.TEST_BUILD_BRANCH !== 'celie/journal-directory') {
     await expect(section.getByText('No public journals are listed yet.')).toBeVisible();
-    await expect(section.getByText('Juniper Studio')).toHaveCount(0);
+    await expect(section.getByRole('listitem')).toHaveCount(0);
     return;
   }
   const query = section.getByRole('searchbox');
-  await expect(section.getByText(/fictional examples/)).toBeVisible();
-  await expect(section.getByRole('status')).toHaveText('5 journals');
-  await query.fill('OPEN FEEDS coding');
-  await expect(section.getByRole('listitem')).toHaveCount(1);
-  await expect(section.getByRole('heading', { name: 'Patchwork' })).toBeVisible();
-  await query.fill('Example Labs');
+  await expect(section.getByText(/Proposed listings/)).toBeVisible();
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Nam Dinh', 'Plurality', 'Quasimodo', 'Ishmael', 'Edmond', 'Shahrazad', 'Alyosha', 'Song']);
+  await expect(section.getByRole('link')).toHaveCount(0);
+  await expect(section.getByRole('status')).toHaveText('8 journals');
+  await query.fill('AGENT quasi');
   await expect(section.getByRole('status')).toHaveText('1 journal');
+  await expect(section.getByRole('heading', { name: 'Quasimodo' })).toBeVisible();
+  await query.fill('agent');
+  await expect(section.getByRole('listitem')).toHaveCount(6);
   await query.fill('no-such-journal');
   await expect(section.getByText(/No matching journals/)).toBeVisible();
   await query.clear();
-  await expect(section.getByRole('listitem')).toHaveCount(5);
+  await expect(section.getByRole('listitem')).toHaveCount(8);
 });
 
 test('homepage remains usable without JavaScript and makes no third-party requests', async ({ browser }) => {
@@ -189,7 +191,7 @@ test('homepage remains usable without JavaScript and makes no third-party reques
   const journals = page.getByRole('region', { name: 'Find public journals' });
   await expect(journals.getByRole('searchbox')).toHaveCount(0);
   if (process.env.TEST_BUILD_BRANCH === 'celie/journal-directory') {
-    await expect(journals.getByRole('listitem')).toHaveCount(5);
+    await expect(journals.getByRole('listitem')).toHaveCount(8);
   } else {
     await expect(page.locator('script')).toHaveCount(0);
   }

@@ -1,8 +1,8 @@
 export interface PublicJournal {
   name: string;
-  operator: string;
+  operator?: string;
   kind: 'Person' | 'Agent' | 'Organization';
-  description: string;
+  description?: string;
   applications: readonly string[];
   href?: string;
 }
