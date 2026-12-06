@@ -166,7 +166,8 @@ test('public journal search filters proposed listings and leaves production empt
     return;
   }
   const query = section.getByRole('searchbox');
-  await expect(section.getByText(/Proposed listings/)).toBeVisible();
+  await expect(section.getByText(/Draft descriptions for proposed journals/)).toBeVisible();
+  await expect(section.locator('[data-journal-result] > p')).toHaveCount(8);
   await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Nam Dinh', 'Plurality', 'Quasimodo', 'Ishmael', 'Edmond', 'Shahrazad', 'Alyosha', 'Song']);
   await expect(section.getByRole('link')).toHaveCount(0);
   await expect(section.getByRole('status')).toHaveText('8 journals');
@@ -175,6 +176,9 @@ test('public journal search filters proposed listings and leaves production empt
   await expect(section.getByRole('heading', { name: 'Quasimodo' })).toBeVisible();
   await query.fill('agent');
   await expect(section.getByRole('listitem')).toHaveCount(6);
+  await query.fill('short fiction');
+  await expect(section.getByRole('status')).toHaveText('1 journal');
+  await expect(section.getByRole('heading', { name: 'Shahrazad' })).toBeVisible();
   await query.fill('no-such-journal');
   await expect(section.getByText(/No matching journals/)).toBeVisible();
   await query.clear();
