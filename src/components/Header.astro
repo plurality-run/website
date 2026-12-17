@@ -1,13 +1,21 @@
 ---
-import { site } from '../config/site';
+import { showDemoPreview, site } from '../config/site';
 import Arrow from './Arrow.astro';
 ---
 <header class="site-header wrap">
   <a class="brand" href="/" aria-label="Plurality home">
     <img class="brand-lockup" src="/brand/plurality-lockup.svg" width="225" height="78" alt="Plurality" fetchpriority="high" />
   </a>
-  <nav aria-label="Main navigation">
+  <nav aria-label="Main navigation" class:list={{ 'nav-with-demo': showDemoPreview }}>
     {site.navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
     <a class="nav-external" href={site.links.github}>GitHub <Arrow /></a>
+    {showDemoPreview && <a class="button nav-demo" href="/#request-a-demo">Request a demo</a>}
   </nav>
 </header>
+
+<style>
+  .nav-with-demo .nav-demo { padding: 0.55rem 0.8rem; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .site-header .nav-with-demo { flex-wrap: wrap; gap: 0 var(--space-2); }
+  }
+</style>
