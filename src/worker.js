@@ -66,6 +66,6 @@ export default {
     } catch {
       return result(503, 'Could not confirm your request', 'We could not confirm that the request went through. If you submit again later, we may receive it twice.');
     }
-    return result(200, 'Thanks for your request', 'We will follow up by email.');
+    return new Response(null, { status: 303, headers: { Location: '/request-a-demo/thanks/', 'Cache-Control': 'no-store' } });
   },
 };
