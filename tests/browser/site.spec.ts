@@ -9,13 +9,14 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new internet of trust');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('A new web of trust');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const img of await page.locator('img').all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
-    await page.locator('.hero').getByRole('link', { name: 'Why a new web?' }).click();
+    await expect(page.locator('.hero').getByRole('link', { name: 'Why a new web?' })).toHaveCount(0);
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Why a new web?' }).click();
     await expect(page).toHaveURL(/#direction$/);
     await expect(page.getByRole('heading', { name: 'The web can be so much more' })).toBeInViewport();
     expect(errors).toEqual([]);

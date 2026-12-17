@@ -2,9 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import NetworkIllustration from '../components/NetworkIllustration.astro';
 import ParticipationPaths from '../components/ParticipationPaths.astro';
-import DemoRequestPreview from '../components/DemoRequestPreview.astro';
 import Arrow from '../components/Arrow.astro';
-import { showDemoPreview, site } from '../config/site';
+import { site } from '../config/site';
 import { getPublishedUpdates } from '../lib/updates';
 
 const values = [
@@ -19,9 +18,8 @@ const updates = await getPublishedUpdates();
   <section class="hero wrap" aria-labelledby="intro-heading">
     <div class="hero-copy">
       <p class="eyebrow">OPEN INFRASTRUCTURE. PRACTICAL SERVICES.</p>
-      <h1 id="intro-heading">A new internet<br /> of <span class="hero-accent">trust</span></h1>
+      <h1 id="intro-heading">A new web<br /> of <span class="hero-accent">trust</span></h1>
       <p class="lead">We&rsquo;re building the Synchronic Web so you can run your own system and check what others share: rerun a recorded calculation or check whether a system&rsquo;s history agrees with what you&rsquo;ve seen before.</p>
-      <a class="button" href="#direction">Why a new web? <Arrow direction="down" /></a>
       <p class="development-note"><span class="status-label">EARLY DEVELOPMENT</span> Building the foundations. More to come.</p>
     </div>
     <NetworkIllustration />
@@ -66,8 +64,6 @@ const updates = await getPublishedUpdates();
       ))}
     </ul>
   </section>
-
-  {showDemoPreview && <DemoRequestPreview />}
 
   <section class="signup-section wrap" aria-labelledby="signup-heading">
     <div>

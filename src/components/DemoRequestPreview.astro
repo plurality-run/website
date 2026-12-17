@@ -1,6 +1,6 @@
-<section class="demo-request wrap" id="request-a-demo" aria-labelledby="demo-heading">
+<section class="demo-request wrap" aria-labelledby="demo-heading">
   <div>
-    <h2 id="demo-heading">Request a demo</h2>
+    <h1 id="demo-heading">Request a demo</h1>
     <p>See how two agents can work together while each person keeps their own journal. Bring a workflow you&rsquo;re curious about.</p>
   </div>
   <fieldset disabled aria-describedby="demo-preview-note">
@@ -20,7 +20,8 @@
 
 <style>
   .demo-request { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; gap: var(--space-5); padding-block: var(--space-5); border-bottom: 1px solid var(--color-line); }
-  .demo-request h2 + p { max-width: 36ch; margin-top: var(--space-2); color: var(--color-muted); }
+  .demo-request h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); }
+  .demo-request h1 + p { max-width: 36ch; margin-top: var(--space-2); color: var(--color-muted); }
   fieldset { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-small); background: var(--color-surface); }
   #demo-preview-note, .optional { color: var(--color-muted); font-size: var(--text-small); }
   .contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }

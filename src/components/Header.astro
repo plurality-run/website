@@ -9,7 +9,7 @@ import Arrow from './Arrow.astro';
   <nav aria-label="Main navigation" class:list={{ 'nav-with-demo': showDemoPreview }}>
     {site.navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
     <a class="nav-external" href={site.links.github}>GitHub <Arrow /></a>
-    {showDemoPreview && <a class="button nav-demo" href="/#request-a-demo">Request a demo</a>}
+    {showDemoPreview && <a class="button nav-demo" href="/request-a-demo/" aria-current={Astro.url.pathname === '/request-a-demo/' ? 'page' : undefined}>Request a demo</a>}
   </nav>
 </header>
 
