@@ -23,13 +23,13 @@ function fixture() {
 test('demo request sends only to the configured inbox with a visitor Reply-To', async () => {
   const {env, sent} = fixture();
   const response = await worker.fetch(submit({}, {name: 'Test', email: 'test@example.org', to: 'other@example.net'}), env);
-  assert.equal(response.status, 200);
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('Location'), '/request-a-demo/thanks/');
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.equal(sent.length, 1);
   assert.equal(sent[0].from, 'demo-requests@plurality.run');
   assert.equal(sent[0].to, 'owner@example.net');
   assert.equal(sent[0].replyTo, 'test@example.org');
-  assert.match(await response.text(), /Thanks for your request/);
 });
 
 test('disallowed hosts, invalid input, and throttling never invoke email', async () => {
