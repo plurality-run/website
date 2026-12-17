@@ -94,11 +94,11 @@ test('agent integrations and journal guides appear as separate paths', async ({ 
   await expect(paths.getByRole('heading', { level: 3 })).toHaveText(['Run your journal', 'Connect your agent']);
   await expect(page.locator('main').getByText(/\bJournals?\b/)).toHaveCount(0);
   await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Amazon Web Services', 'Microsoft Azure', 'DigitalOcean', 'Railway', 'Northflank', 'Your Device']);
-  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
+  await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['ChatGPT', 'Grok Bot', 'Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
   const badgedRows = paths.getByRole('listitem').filter({ has: page.locator('.path-badge') });
   await expect(badgedRows.locator('.path-name')).toHaveText(['Railway', 'Northflank']);
   await expect(badgedRows.locator('.path-badge')).toHaveText(['Free tier available', 'Free tier available']);
-  await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(10);
+  await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(12);
   await expect(paths.getByRole('link')).toHaveCount(0);
 });
 
