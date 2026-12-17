@@ -47,7 +47,6 @@ img, svg { display: block; max-width: 100%; }
 .hero .lead { max-width: 36rem; }
 .button { display: inline-flex; gap: var(--space-4); align-items: center; justify-content: center; min-height: 48px; padding: 0.75rem 1.25rem; color: var(--color-on-dark); background: var(--color-navy); border: 1px solid var(--color-navy); border-radius: var(--radius-small); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
 .button:hover { background: #213f60; }
-.hero .button { margin-top: var(--space-4); }
 .development-note { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: baseline; margin-top: var(--space-3); color: var(--color-muted); font-size: 0.8rem; }
 .status-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.09em; color: var(--color-ink); border-left: 3px solid var(--color-rose); padding-left: 0.6rem; }
 .network-illustration { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-small); box-shadow: 11px 13px 0 var(--color-rose-soft); animation: arrive var(--motion-reveal) 100ms both; }

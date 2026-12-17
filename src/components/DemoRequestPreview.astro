@@ -1,0 +1,35 @@
+---
+import { demoRequestsEnabled } from '../config/site';
+---
+<section class="demo-request wrap" aria-labelledby="demo-heading">
+  <div>
+    <h1 id="demo-heading">Request a demo</h1>
+    <p>See how two agents can work together while each person keeps their own journal. Bring a workflow you&rsquo;re curious about.</p>
+  </div>
+  <form action={demoRequestsEnabled ? '/api/demo-request' : undefined} method="post">
+    <fieldset disabled={!demoRequestsEnabled} aria-describedby="demo-form-note">
+      <legend class="sr-only">Demo request details</legend>
+      <p id="demo-form-note">{demoRequestsEnabled ? 'We’ll use these details to follow up about your demo request.' : 'Preview only. This form does not send email.'}</p>
+      <div><label for="demo-name">Name</label><input id="demo-name" name="name" type="text" autocomplete="name" maxlength="100" required /></div>
+      <div><label for="demo-email">Email address</label><input id="demo-email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+      <div>
+        <label for="demo-workflow">What would you like to see? <span class="optional">(optional)</span></label>
+        <textarea id="demo-workflow" name="workflow" rows="3" maxlength="1000"></textarea>
+      </div>
+      {demoRequestsEnabled && <div hidden><label for="demo-website">Leave this field blank</label><input id="demo-website" name="website" tabindex="-1" autocomplete="off" /></div>}
+      <button class="button" type={demoRequestsEnabled ? 'submit' : 'button'} disabled={!demoRequestsEnabled}>Send request</button>
+    </fieldset>
+  </form>
+</section>
+
+<style>
+  .demo-request { display: grid; max-width: 36rem; gap: var(--space-3); padding-block: var(--space-5); border-bottom: 1px solid var(--color-line); }
+  .demo-request h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); }
+  .demo-request h1 + p { max-width: 36ch; margin-top: var(--space-2); color: var(--color-muted); }
+  fieldset { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-small); background: var(--color-surface); }
+  #demo-form-note, .optional { color: var(--color-muted); font-size: var(--text-small); }
+  label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+  input, textarea { display: block; width: 100%; min-height: 48px; padding: .65rem .8rem; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-muted); border-radius: var(--radius-small); font: inherit; }
+  .button { justify-self: start; font-family: inherit; cursor: pointer; }
+  .button:disabled { background: var(--color-navy); cursor: not-allowed; }
+</style>
