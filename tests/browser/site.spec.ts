@@ -95,8 +95,8 @@ test('agent integrations and journal guides appear as separate paths', async ({ 
   await expect(page.locator('main').getByText(/\bJournals?\b/)).toHaveCount(0);
   await expect(paths.getByRole('list').nth(0).locator('.path-name')).toHaveText(['Amazon Web Services', 'Microsoft Azure', 'DigitalOcean', 'Railway', 'Your Device']);
   await expect(paths.getByRole('list').nth(1).locator('.path-name')).toHaveText(['Claude Code', 'Codex', 'OpenClaw', 'Hermes Agent']);
-  await expect(paths.getByRole('listitem').filter({ hasText: 'Railway' }).locator('.path-badge')).toHaveText('Free tier');
-  await expect(paths.getByRole('listitem').filter({ hasText: 'Your Device' }).locator('.path-badge')).toHaveText('No hosting fee');
+  await expect(paths.getByRole('listitem').filter({ hasText: 'Railway' }).locator('.path-badge')).toHaveText('Free tier available');
+  await expect(paths.getByRole('listitem').filter({ hasText: 'Your Device' }).locator('.path-badge')).toHaveText('Fully yours to control');
   await expect(paths.locator('.path-badge')).toHaveCount(2);
   await expect(paths.getByText('Coming soon', { exact: true })).toHaveCount(9);
   await expect(paths.getByRole('link')).toHaveCount(0);
