@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: 'bot-spark' | 'bot-visor' | 'bot-round' | 'bot-happy' | 'cloud' | 'cloud-sun' | 'cloud-stack' | 'cloud-spark' | 'device';
+  kind: 'bot-spark' | 'bot-visor' | 'bot-round' | 'bot-happy' | 'cloud' | 'cloud-sun' | 'cloud-stack' | 'cloud-spark' | 'cloud-breeze' | 'device';
 }
 const { kind } = Astro.props;
 ---
@@ -36,6 +36,10 @@ const { kind } = Astro.props;
       <path d="M19.5 3v4m-2-2h4" />
       <path d="M9.5 11.5h.01m5 0h.01" stroke-width="1.8" />
       <path d="M11 13.5q1 1 2 0" stroke-width="1.1" />
+    </>}
+    {kind === 'cloud-breeze' && <>
+      <path d="M9 11.5h.01m6 0h.01" stroke-width="1.8" />
+      <path d="M10.5 13.2q1.5 1.4 3 0M5 19h10m-7 2.5h9" stroke-width="1.1" />
     </>}
     {kind === 'cloud-stack' && <>
       <path d="M8 19h8m-6 2.5h4" />
