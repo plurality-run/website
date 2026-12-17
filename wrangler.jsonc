@@ -3,9 +3,14 @@
   "name": "website",
   "compatibility_date": "2026-11-09",
   "workers_dev": true,
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/demo-request"]
   },
+  "send_email": [{ "name": "DEMO_EMAIL", "allowed_sender_addresses": ["demo-requests@plurality.run"] }],
+  "ratelimits": [{ "name": "DEMO_RATE_LIMIT", "namespace_id": "69915302", "simple": { "limit": 3, "period": 60 } }],
   "previews": {}
 }

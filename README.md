@@ -88,7 +88,15 @@ Use the current **Workers** Git integration, not the legacy Pages workflow. Conn
 | Node version | `24.18.0` via `.node-version` (or `NODE_VERSION`) |
 | Branch control | Enable Preview Builds for non-production branches |
 
-Wrangler is pinned in devDependencies. `wrangler.jsonc` names the existing Worker and points Static Assets at `dist`, with custom 404 handling and an empty required `previews` block. No Worker script, Astro server adapter, runtime bindings, or application secrets are needed. Cloudflare's Git integration handles deployment authentication; do not commit a Cloudflare token. Static files are served without running application code.
+Wrangler is pinned in devDependencies. `wrangler.jsonc` names the existing Worker and points Static Assets at `dist`, with custom 404 handling and an empty required `previews` block. The small `src/worker.js` handler accepts demo requests; ordinary static files do not run application code. Cloudflare's Git integration handles deployment authentication; do not commit a Cloudflare token.
+
+### Enable demo requests
+
+1. In Cloudflare Email Service, onboard `plurality.run` for **Email Sending** and verify the intended Google Workspace inbox under **Destination addresses**. Do not enable inbound Email Routing or replace the existing Google Workspace MX records.
+2. In the production `website` Worker's **Variables and Secrets**, set `DEMO_REQUEST_TO` to that verified inbox. Keep it out of the repository. The email binding restricts the sender to `demo-requests@plurality.run`.
+3. Set `DEMO_REQUESTS_ENABLED=1` in the production **build** variables, then deploy an approved `main` build. Confirm one controlled submission arrives with the correct Reply-To before announcing the page. Branch previews never send mail.
+
+To disable sending, remove `DEMO_REQUEST_TO`; remove the build flag and rebuild to hide the page. There is no submissions database or automatic email to the visitor.
 
 **First preview before the initial merge:** `main` is currently README-only, so an initial production build from it is expected to fail. Do not add dummy code, change the production branch, or merge just to obtain a preview. Save the build/preview settings above, then push a new commit to `celie/initial-info-site` to trigger its preview. If a build already exists for that branch, retry that build after fixing the settings; retrying the old `main` build will still build `main`. Find the preview URL in the branch build details or GitHub PR comment. If there is a **Set up Worker Previews** banner, review the one-time switch before enabling the new workflow. Cloudflare currently labels Worker Previews open beta.
 

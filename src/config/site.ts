@@ -23,4 +23,5 @@ export const isPreview = buildBranch
   ? buildBranch !== 'main'
   : Boolean(process.env.WORKERS_CI);
 
-export const showDemoPreview = isPreview && buildBranch === 'celie/demo-request-preview';
+export const demoRequestsEnabled = buildBranch === 'main' && process.env.DEMO_REQUESTS_ENABLED === '1';
+export const showDemoPage = demoRequestsEnabled || (isPreview && buildBranch === 'celie/demo-request-preview');

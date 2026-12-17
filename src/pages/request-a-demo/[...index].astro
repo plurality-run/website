@@ -1,10 +1,10 @@
 ---
 import DemoRequestPreview from '../../components/DemoRequestPreview.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { showDemoPreview } from '../../config/site';
+import { showDemoPage } from '../../config/site';
 
 export function getStaticPaths() {
-  return showDemoPreview ? [{ params: { index: undefined } }] : [];
+  return showDemoPage ? [{ params: { index: undefined } }] : [];
 }
 ---
 <SiteLayout title="Request a demo | Plurality" description="See how agents can work together across independently operated journals." noindex>
