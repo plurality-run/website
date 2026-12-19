@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Synchronic Web journal illustration</title>
+<!-- Homepage adaptation of plurality-motion de74301. -->
+<style>
+:root{--navy:#132b48}
+body{margin:0}
+svg{display:block;width:100%;height:100dvh}
+.road{fill:none;stroke-linecap:round}
+.robot{stroke:var(--navy);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+#route-highlight{isolation:isolate}
+#route-highlight path{mix-blend-mode:multiply}
+.arm-shell,.arm-inlay{fill:none;stroke-linecap:round}
+.arm-shell{stroke:var(--navy);stroke-width:6}
+.arm-inlay{stroke:#c3cdd0;stroke-width:2.5}
+</style>
+<svg id="stage" viewBox="130 30 840 840" role="img" aria-labelledby="title description">
+<title id="title">Seven robots writing to separate scrolls</title>
+<desc id="description">Each robot writes on paper that feeds into the top slot of its own ledger lockbox. The robot pulls a paper copy from a separate front slot to send. Envelopes pass through relay junctions without stopping.</desc>
+<defs>
+  <path id="send-motion" d="M-52-63 C-78-60-74-28-59-12 C-48 0-23 0 0 0"/>
+  <path id="receive-motion" d="M0 0 C-26 0-48 0-59-12 Q-70-24-65-39"/>
+  <radialGradient id="globe-ocean" cx="34%" cy="26%" r="74%">
+    <stop stop-color="#fafaf4"/><stop offset=".62" stop-color="#eaf1ed"/><stop offset="1" stop-color="#ccdfde"/>
+  </radialGradient>
+  <clipPath id="globe-rim"><circle cx="550" cy="450" r="400"/></clipPath>
+  <clipPath id="scroll-window"><rect x="-31" y="-14" width="62" height="70"/></clipPath>
+  <clipPath id="lockbox-opening"><rect x="-100" y="-160" width="184" height="111"/></clipPath>
+  <linearGradient id="ledger-steel" x2="0" y2="1"><stop stop-color="#617d89"/><stop offset="1" stop-color="#334f63"/></linearGradient>
+  <radialGradient id="alloy" cx="30%" cy="20%" r="85%"><stop stop-color="#fffaf0"/><stop offset=".48" stop-color="#dde1df"/><stop offset="1" stop-color="#899aa7"/></radialGradient>
+  <linearGradient id="visor" x2="0" y2="1"><stop stop-color="#203c53"/><stop offset=".6" stop-color="#0b1929"/><stop offset="1" stop-color="#132b48"/></linearGradient>
+  <g id="chassis" class="robot">
+    <path d="M-13 28v10m26-10v10" stroke="#52677b" stroke-width="6"/>
+    <path d="M-19 35h11q5 1 5 8h-21q0-7 5-8zM8 35h11q5 1 5 8H3q0-7 5-8z" fill="#32465b"/>
+    <path d="M-5 5v-15H5V5" fill="#52677b"/>
+    <rect x="-21" y="5" width="42" height="27" rx="11" fill="url(#alloy)"/>
+    <rect x="-10" y="11" width="20" height="13" rx="4" fill="#132b48" stroke-width="1.2"/><path d="M-1.1 14.3L2.65 20.4M.1 16.25L-2.65 20.4" fill="none" stroke="#8bbdcf" stroke-width="1.35"/>
+    <circle cx="-21" cy="17" r="5" fill="url(#alloy)" stroke-width="1.5"/>
+    <circle cx="21" cy="17" r="5" fill="url(#alloy)" stroke-width="1.5"/>
+  </g>
+  <g id="helmet" class="robot">
+    <path d="M-6-49l-5-11"/><circle cx="-11" cy="-60" r="2.6" fill="#77dafa" stroke-width="1.4"/>
+    <path d="M-31-26q0-24 31-24t31 24Q30-6 0-6t-31-20z" fill="url(#alloy)"/>
+    <circle cx="-28" cy="-27" r="6" fill="#536c80" stroke-width="1.8"/><path d="M-28-30v6" stroke="#b9c4cb" stroke-width="1.3"/>
+    <path d="M-19-38q16-7 37 0 8 3 8 12 0 9-9 12-19 5-34-1-6-3-6-10 0-10 4-13z" fill="url(#visor)" stroke-width="1.7"/>
+    <path d="M-16-36q15-5 29 0" fill="none" stroke="#b3e1ee" stroke-opacity=".6" stroke-width="1.2"/>
+    <rect x="-11" y="-31" width="7" height="13" rx="3.5" fill="#74ddff" stroke="none"/><rect x="8" y="-31" width="7" height="13" rx="3.5" fill="#74ddff" stroke="none"/>
+    <path d="M0-16q2.5 2 5 0" fill="none" stroke="#74ddff" stroke-width="1.15"/>
+  </g>
+</defs>
+<g id="globe" aria-hidden="true">
+  <ellipse cx="550" cy="852" rx="287" ry="12" fill="#132b48" opacity=".035"/>
+  <circle cx="550" cy="450" r="400" fill="url(#globe-ocean)"/>
+  <g clip-path="url(#globe-rim)">
+    <g fill="#8ba18c" fill-opacity=".19" stroke="#386558" stroke-opacity=".10" stroke-width="1" stroke-linejoin="round">
+      <path d="M156 321 182 269 236 248 264 212 315 192 351 211 392 196 430 221 421 247 389 258 374 286 343 295 334 325 360 341 344 369 329 363 325 340 303 332 280 346 262 383 273 410 295 423 311 443 299 452 270 438 247 400 208 388 187 361 159 356Z"/>
+      <path d="M303 452 337 437 379 446 411 475 454 482 468 517 440 551 429 597 398 630 375 680 351 700 341 676 347 643 327 605 334 569 308 540 292 505Z"/>
+      <path d="M433 179 460 144 511 119 545 136 540 160 514 191 492 223 461 225 455 205Z"/>
+      <path d="M620 224 639 194 683 182 705 151 762 143 798 169 844 166 881 192 913 223 943 239 968 284 935 308 909 297 876 312 860 344 829 353 812 380 781 356 751 350 735 322 697 322 669 333 639 314 644 292 614 290 596 266Z"/>
+      <path d="M621 326 651 316 686 331 722 340 734 369 771 383 755 407 735 415 722 463 698 499 674 524 649 499 645 466 626 434 596 431 580 404 587 370Z"/>
+      <path d="M745 493 755 482 765 496 752 527 739 529Z M847 553 867 528 907 519 938 541 937 574 914 595 883 581 861 591 842 577Z"/>
+      <path d="M188 779 271 763 334 775 395 762 449 773 511 759 585 773 642 760 689 771 755 763 822 780 905 774 852 866 241 866Z"/>
+    </g>
+    <g transform="rotate(-11 550 450)" fill="none" stroke="#365f6c" stroke-opacity=".10" stroke-width="1">
+      <ellipse cx="550" cy="450" rx="300" ry="400"/><ellipse cx="550" cy="450" rx="161" ry="400"/>
+      <path d="M550 50v800 M175 312q375 130 750 0 M150 450h800 M175 588q375-130 750 0 M242 195q308 150 616 0 M242 705q308-150 616 0"/>
+    </g>
+  </g>
+  <circle cx="550" cy="450" r="400" fill="none" stroke="#365f6c" stroke-opacity=".30" stroke-width="1.2"/>
+</g>
+<g id="roads"></g><g id="route-highlight"></g><g id="guides"></g><g id="junctions"></g><g id="stations"></g><g id="letters"></g>
+</svg>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+function el(parent, tag, attrs = {}) {
+  const node = document.createElementNS(ns, tag);
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  parent.append(node);
+  return node;
+}
+function seeded(seed) {
+  let i = seed >>> 0;
+  return () => {i = (i + 0x6D2B79F5) >>> 0; let t = Math.imul(i ^ i >>> 15, 1 | i); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296;};
+}
+const seed = 1537376587;
+const colors = ['#b55b29','#ad386c','#2c649d','#007a78','#694692','#9a730f','#53782b'];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const stationScale=.86;
+const anchors=[[275,446],[426,298],[395,697],[543,484],[708,320],[714,719],[841,501]];
+const writer = {x:-38,y:-66};
+const paper = {x:39,y:-111};
+const lockboxSlotY=-55, retrievalSlotY=lockboxSlotY+6;
+const grip = {x:-8,y:20};
+const sendMotion=$('send-motion'), sendLength=sendMotion.getTotalLength();
+const receiveMotion=$('receive-motion'), receiveLength=receiveMotion.getTotalLength();
+const handoffTime = .66, reachTime = .18, packingTime = 1, receivingTime = 1;
+const writingTime=1.6, receiptSlotTime=.64, holdPoint=.35, placementTime=.44;
+const travelSpeed = 232.5;
+const ease = t => t*t*(3-2*t);
+const unit = t => Math.min(1,Math.max(0,t));
+const trunk = [[0,1],[1,3],[3,4],[3,5]];
+const branches = [[[0,2],[2,3]],[[4,6],[5,6]]];
+const journal = i => 'ABCDEFG'[i];
+const guideRadius=6*stationScale;
+let random, stations, graph, routes, pulleys, letters, deliveries, lastDelivery, time, next, last, frame = 0;
+
+const xy=({x,y})=>`${x} ${y}`;
+function cable(a,b) {
+  const rising=a.y>b.y;
+  const [upper,lower]=rising?[b,a]:[a,b];
+  const side=Math.sign(lower.x-upper.x);
+  const lead={x:upper.x+side*42*stationScale,y:upper.y+guideRadius};
+  const guide={x:lower.x-side*(80*stationScale+guideRadius+14),y:lower.y-guideRadius};
+  const top={x:lead.x,y:upper.y}, bottom={x:guide.x,y:lower.y};
+  // The station hubs share a centerline; the small guides use an internal common tangent.
+  const dx=guide.x-lead.x, dy=guide.y-lead.y, dist=Math.hypot(dx,dy);
+  const along=-2*guideRadius/dist, across=side*Math.sqrt(1-along*along);
+  const nx=(dx*along-dy*across)/dist, ny=(dy*along+dx*across)/dist;
+  const exit={x:lead.x-guideRadius*nx,y:lead.y-guideRadius*ny};
+  const entry={x:guide.x+guideRadius*nx,y:guide.y+guideRadius*ny};
+  const arc=(point,sweep)=>`A${guideRadius} ${guideRadius} 0 0 ${sweep} ${xy(point)}`;
+  const d=`M${xy(upper)} L${xy(top)} ${arc(exit,side>0?1:0)} L${xy(entry)} ${arc(bottom,side<0?1:0)} L${xy(lower)}`;
+  const path=el($('roads'),'path',{d,class:'road',stroke:'#52677b','stroke-width':2.2});
+  for(const p of [lead,guide]) {
+    const wheel=el($('guides'),'g');
+    el(wheel,'circle',{cx:p.x,cy:p.y,r:guideRadius-.65,fill:'#eee8df',stroke:'#78848d','stroke-width':1.3});
+    el(wheel,'circle',{cx:p.x,cy:p.y,r:1.45,fill:'#78848d'});
+  }
+  return {path,length:path.getTotalLength(),reverse:rising};
+}
+
+// Connected strokes make the journal look handwritten without implying readable text.
+function newEntry(color = '#586981') {
+  const glyphs = ['q1 -6 3 -4t2 4h2', 'q2 -4 3 -2t2 2h2', 'q2 1 3 -3t2 3h1', 'q1 -5 3 -3t2 3h2'];
+  const count = 4 + Math.floor(random()*3);
+  let d = 'M-23 0';
+  for(let i=0;i<count;i++) {
+    if(i===2 || i===4) d+='q1 -1 3 0';
+    d+=glyphs[Math.floor(random()*glyphs.length)];
+  }
+  if(color!=='#586981') d+='l2 1 3 -4';
+  return {color,d};
+}
+function initialize() {
+  cancelAnimationFrame(frame); frame = 0;
+  random = seeded(seed); time = 0; last = null; next = .15;
+  letters=[]; deliveries=new Map(); lastDelivery='';
+  const spots = anchors.map(([x,y]) => ({x:x+(random()-.5)*14,y:y+(random()-.5)*24}));
+  const connections = branches.flatMap(pair => random()<.55 ? pair : [pair[Math.floor(random()*2)]]);
+  graph = spots.map(() => []);
+  for (const [from,to] of [...trunk,...connections]) {
+    const segment=cable(spots[from],spots[to]);
+    graph[from].push({to,...segment});
+    graph[to].push({to:from,...segment,reverse:!segment.reverse});
+  }
+  routes=graph.flatMap((_,from)=>graph.flatMap((_,to)=>{
+    const hops=route(from,to);
+    return hops.length ? [{from,to,hops,nodes:[from,...hops.map(edge=>edge.to)]}] : [];
+  }));
+  pulleys = spots.map(({x,y},i) => {
+    const wheel=el($('junctions'),'g',{transform:`translate(${x} ${y}) scale(${stationScale})`});
+    el(wheel,'circle',{r:15,fill:'#dbc9ba',stroke:'#132b48','stroke-width':2});
+    const rotor=el(wheel,'g');
+    el(rotor,'circle',{r:11,fill:'#f9f3e9',stroke:'#52677b','stroke-width':1.5});
+    el(rotor,'path',{d:'M0-13V-9',stroke:colors[i],'stroke-width':2,'stroke-linecap':'round'});
+    el(wheel,'circle',{r:6,fill:colors[i],stroke:'#f9f3e9','stroke-width':1});
+    return {rotor,angle:0};
+  });
+  stations = spots.map(({x,y},i) => {
+    const g = el($('stations'),'g',{transform:`translate(${x} ${y}) scale(${stationScale})`});
+    el(g,'path',{d:'M-11 -12v-12h22v12',fill:'#e5caba',stroke:'#132b48','stroke-width':1.7});
+    el(g,'rect',{x:-80,y:-27,width:160,height:12,rx:5,fill:'#e5caba',stroke:'#132b48','stroke-width':1.7});
+    const bot=el(g,'g',{transform:`translate(${writer.x} ${writer.y})`});
+    el(bot,'use',{href:'#chassis'});
+    const head = el(bot,'use',{href:'#helmet'});
+    const offArm=['arm-shell','arm-inlay'].map(layer=>el(g,'path',{class:layer}));
+    const offHand=el(g,'circle',{r:3.7,fill:'url(#alloy)',stroke:'#132b48','stroke-width':1.4,opacity:0});
+    const scroll = el(g,'g',{transform:`translate(${paper.x} ${paper.y})`});
+    const sheet = 'M-34 56V-12Q-34-17-29-17H29Q34-17 34-12V56';
+    el(scroll,'path',{d:sheet,fill:'#f9f3e9',stroke:'#132b48','stroke-width':1.5});
+    const arrival = el(scroll,'path',{d:'M-37 56V-12Q-37-20-29-20H29Q37-20 37-12V56',fill:'none','stroke-width':3,opacity:0});
+    const ink = el(scroll,'g',{'clip-path':'url(#scroll-window)'});
+    const lines = Array.from({length:7},() => el(ink,'path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.65}));
+    const box=el(g,'g',{transform:`translate(${paper.x} ${lockboxSlotY})`});
+    el(box,'path',{d:'M-38 5L-32-5H32L38 5V31L34 35H-34L-38 31Z',fill:'url(#ledger-steel)',stroke:'#132b48','stroke-width':1.8,'stroke-linejoin':'round'});
+    el(box,'path',{d:'M-38 5L-32-5H32L38 5Z',fill:'#8fa5aa',stroke:'#132b48','stroke-width':1.5,'stroke-linejoin':'round'});
+    el(box,'path',{d:'M-36 7V30L-33 33H31',fill:'none',stroke:'#a6b8ba','stroke-opacity':.5,'stroke-width':1});
+    el(box,'path',{d:'M36 7V30L33 33',fill:'none',stroke:'#132b48','stroke-opacity':.48,'stroke-width':1});
+    // Sandwich the paper between the intake opening and its front lip.
+    el(box,'rect',{x:-36,y:-2.6,width:72,height:5.2,rx:1.4,fill:'#132b48'});
+    g.append(scroll);
+    const slots=el(g,'g',{transform:`translate(${paper.x} ${lockboxSlotY})`});
+    el(slots,'path',{d:'M-36 0.8H36',stroke:'#293f50','stroke-width':1.6});
+    el(slots,'path',{d:'M-35 2.25H35',stroke:'#d0dbd6','stroke-width':.8});
+    el(box,'image',{href:'./synchronic-web-symbol-white.svg',x:-12.5,y:6.5,width:25,height:25,opacity:.78,'aria-hidden':'true',class:'ledger-mark'});
+    const arm = ['arm-shell','arm-inlay'].map(layer => el(g,'path',{class:layer}));
+    const pen = el(g,'g');
+    el(pen,'path',{d:'M0 0l-1 9-9 22-5-2 9-22z',fill:'#132b48'});
+    el(pen,'path',{d:'M-4 10l-7 18',stroke:colors[i],'stroke-width':2.5,'stroke-linecap':'round'});
+    el(pen,'circle',{cx:grip.x,cy:grip.y,r:3.5,fill:'#f9f3e9',stroke:'#132b48','stroke-width':1.5});
+    const sendLayer=el(g,'g');
+    const extractionLayer=el(g,'g',{'clip-path':'url(#lockbox-opening)'});
+    const outlet=el(g,'g',{transform:`translate(${paper.x} ${retrievalSlotY})`});
+    g.insertBefore(outlet,extractionLayer);
+    el(outlet,'rect',{x:-26,y:-1.7,width:52,height:3.4,rx:1.2,fill:'#132b48'});
+    el(g,'path',{d:`M${paper.x-25} ${retrievalSlotY+1.8}h50`,stroke:'#a6b8ba','stroke-opacity':.58,'stroke-width':.85,'stroke-linecap':'round'});
+    const station={x,y,sendLayer,extractionLayer,offArm,offHand,lines,pen,arm,head,arrival,entries:Array.from({length:6},() => newEntry()),phase:random()*1.2,lastWrite:-1,waitingReceipt:null,receiptSlotAt:null,activeLength:0};
+    poseOffHand(station);
+    return station;
+  });
+  draw();
+}
+function route(from,to) {
+  const queue=[{node:from,hops:[]}], seen=new Set([from]);
+  for(let i=0;i<queue.length;i++) {
+    const {node,hops}=queue[i];
+    if(node===to)return hops;
+    for(const hop of graph[node]) {
+      if(seen.has(hop.to))continue;
+      seen.add(hop.to);
+      queue.push({node:hop.to,hops:[...hops,hop]});
+    }
+  }
+  return [];
+}
+function poseOffHand(station, parcel, blend=parcel ? 1 : 0, gripOffset=11) {
+  const shoulder={x:writer.x-21,y:writer.y+17};
+  const rest={x:shoulder.x-9,y:shoulder.y+19};
+  const x=rest.x+((parcel?.x??rest.x)-gripOffset-rest.x)*blend;
+  const y=rest.y+((parcel?.y??rest.y)+2-rest.y)*blend;
+  const bend=unit((y-rest.y)/40)*blend;
+  const cx=shoulder.x-12-9*blend, cy=shoulder.y+7+24*bend;
+  station.offArm.forEach(layer=>layer.setAttribute('d',`M${shoulder.x} ${shoulder.y}Q${cx} ${cy} ${x} ${y}`));
+  station.offHand.setAttribute('cx',x);
+  station.offHand.setAttribute('cy',y);
+  station.offHand.setAttribute('opacity',parcel?blend:0);
+}
+
+function prepareReceipt(letter, station) {
+  const entry=newEntry(colors[letter.from]);
+  const ink=el(letter.icon,'path',{d:entry.d,fill:'none',stroke:entry.color,'stroke-width':1.65,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0});
+  letter.receipt={entry,ink};
+  station.sendLayer.append(letter.icon);
+  letter.clip.setAttribute('opacity',0);
+}
+
+function receive(letter, station, progress) {
+  if(!letter.receipt)prepareReceipt(letter,station);
+  const pickup=ease(unit(progress/holdPoint));
+  const cross=ease(unit((progress-holdPoint)/(.92-holdPoint)));
+  const unfold=ease(unit((progress-.72)/.20));
+  const start=receiveMotion.getPointAtLength(receiveLength*pickup);
+  const x=start.x+(paper.x-start.x)*cross;
+  const y=start.y+(paper.y-6-start.y)*cross;
+  letter.icon.setAttribute('transform',`translate(${x} ${y})`);
+  letter.sealed.setAttribute('opacity',1-unfold);
+  letter.sealed.setAttribute('transform',`scale(${1+.6*unfold} ${1-.85*unfold})`);
+  letter.receipt.ink.setAttribute('opacity',unfold);
+  letter.receipt.ink.setAttribute('transform',`scale(${.5+.5*unfold} 1)`);
+  poseOffHand(station,{x,y},1-ease(unit((progress-.92)/.08)),11+12*unfold);
+}
+
+function paintEntries(station, start=0) {
+  for(let i=start;i<station.lines.length;i++) {
+    station.lines[i].setAttribute('d',station.entries[i].d);
+    station.lines[i].setAttribute('stroke',station.entries[i].color);
+  }
+}
+
+function packCopy(letter, station, progress) {
+  const reach=ease(unit(progress/.16));
+  const pull=ease(unit((progress-.16)/.25));
+  const cross=ease(unit((progress-.41)/.27));
+  const fold=unit((progress-.68)/.30);
+  const first=ease(unit(fold/.50)), second=ease(unit((fold-.50)/.50));
+  const x=paper.x+(-52-paper.x)*cross;
+  const y=-11-78*pull+26*cross;
+  const pageScale=.68-.13*cross;
+  if(progress>=.41 && letter.icon.parentNode!==station.sendLayer)station.sendLayer.append(letter.icon);
+  const sx=pageScale+(.41-pageScale)*second;
+  const foldedHeight=pageScale*(1-.52*first);
+  const sy=foldedHeight+(.16-foldedHeight)*second;
+  letter.icon.setAttribute('transform',`translate(${x} ${y})`);
+  letter.copy.setAttribute('transform',`scale(${sx} ${sy})`);
+  letter.copy.setAttribute('opacity',1-second);
+  letter.crease.setAttribute('opacity',first*(1-second));
+  letter.sealed.setAttribute('opacity',second);
+  poseOffHand(station,{x,y:Math.min(y,retrievalSlotY)-2},reach,32*sx-2*second);
+}
+
+function dispatch() {
+  // Reserve the sending and receiving robots, not the cables or relays.
+  const busyHands=new Set(letters.flatMap(({from,to})=>[from,to]));
+  const available=routes.filter(({from,to})=>!busyHands.has(from)&&!busyHands.has(to));
+  if(!available.length)return false;
+  const {from,to,hops,nodes}=available[Math.floor(random()*available.length)];
+  const label=nodes.map(journal).join(' \u2192 ');
+  const highlight=el($('route-highlight'),'path',{
+    d:hops.map(({path})=>path.getAttribute('d')).join(' '),
+    class:'road',stroke:colors[from],'stroke-width':6,'stroke-opacity':.54,opacity:0
+  });
+  const sender=stations[from];
+  const icon=el(sender.extractionLayer,'g');
+  // Snapshot the entire visible page without changing the source scroll.
+  const copy=el(icon,'g',{opacity:0});
+  el(copy,'rect',{x:-34,y:-53,width:68,height:101,rx:5,fill:'#f9f3e9',stroke:colors[from],'stroke-width':2});
+  const copyInk=el(copy,'g',{transform:'translate(0 -36)','clip-path':'url(#scroll-window)'});
+  for(const line of sender.lines)copyInk.append(line.cloneNode());
+  const crease=el(copy,'path',{d:'M-34-25L0 5 34-25M-34 21L-12-1M34 21L12-1',fill:'none',stroke:colors[from],'stroke-width':2,opacity:0});
+  const clip=el(icon,'g',{opacity:0});
+  el(clip,'path',{d:'M0-26V-9',stroke:'#132b48','stroke-width':2});
+  el(clip,'circle',{cy:-26,r:3.8,fill:'#f9f3e9',stroke:'#132b48','stroke-width':1.6});
+  const sealed=el(icon,'g',{opacity:0});
+  el(sealed,'rect',{x:-14,y:-10,width:28,height:20,rx:3,fill:colors[from],stroke:'#132b48','stroke-width':1.5});
+  el(sealed,'path',{d:'M-12 -7L0 1 12 -7',fill:'none',stroke:'#fff8ed','stroke-width':1.8});
+  const travel=hops.reduce((sum,edge)=>sum+edge.length,0)/travelSpeed;
+  const routePulleys=nodes.map(i=>pulleys[i]);
+  letters.push({hops,to,from,icon,clip,copy,crease,sealed,highlight,label,travel,routePulleys,spunFor:0,start:time});
+  return true;
+}
+function advanceLetter(letter, turns) {
+  const {from,to,hops,icon,clip,highlight,label,travel,start}=letter;
+  const sender=stations[from], recipient=stations[to];
+  const handoff=time-start-packingTime;
+  const transit=handoff-handoffTime;
+  const junction={x:0,y:0};
+  if(handoff<0) {
+    packCopy(letter,sender,unit((time-start)/packingTime));
+    return;
+  }
+  if(letter.copy.isConnected) {
+    if(icon.parentNode!==sender.sendLayer)sender.sendLayer.append(icon);
+    letter.copy.remove();
+    letter.sealed.setAttribute('opacity',1);
+    highlight.setAttribute('opacity',1);
+  }
+  if(transit<0) {
+    const point=sendMotion.getPointAtLength(sendLength*ease(unit(handoff/handoffTime)));
+    icon.setAttribute('transform',`translate(${point.x} ${point.y})`);
+    poseOffHand(sender,point);
+    return;
+  }
+  poseOffHand(sender,junction,ease(1-unit(transit/reachTime)));
+  const spinTo=Math.min(transit,travel);
+  const turn=(spinTo-letter.spunFor)*280*(hops[0].reverse?-1:1);
+  if(turn) {
+    // Apply at most one turn per pulley per frame, even on overlapping routes.
+    for(const pulley of letter.routePulleys) {
+      if(Math.abs(turn)>Math.abs(turns.get(pulley)??0)+1e-9)turns.set(pulley,turn);
+    }
+    letter.spunFor=spinTo;
+  }
+  if(transit<travel) {
+    if(icon.parentNode!==$('letters')) {
+      $('letters').append(icon);
+      icon.setAttribute('opacity',1);
+    }
+    poseOffHand(recipient,junction,ease(unit(1-(travel-transit)/reachTime)));
+    const hang=ease(unit(Math.min(transit,travel-transit)/.14));
+    clip.setAttribute('opacity',hang);
+    clip.setAttribute('transform',`translate(0 ${26*(1-hang)})`);
+    let distance=transit*travelSpeed;
+    for(const {path,length,reverse} of hops) {
+      if(distance<=length) {
+        const pt=path.getPointAtLength(reverse?length-distance:distance);
+        icon.setAttribute('transform',`translate(${pt.x} ${pt.y+26*hang*stationScale}) scale(${stationScale})`);
+        break;
+      }
+      distance-=length;
+    }
+    return;
+  }
+  const pickupProgress=(transit-travel)/receivingTime;
+  if(!letter.receipt)prepareReceipt(letter,recipient);
+  if(letter.receipt.placedAt===undefined) {
+    receive(letter,recipient,Math.min(pickupProgress,holdPoint));
+    if(pickupProgress>=holdPoint)recipient.waitingReceipt=letter.receipt;
+    return;
+  }
+  const placement=(time-letter.receipt.placedAt)/placementTime;
+  if(placement<1) {
+    receive(letter,recipient,holdPoint+(1-holdPoint)*placement);
+    return;
+  }
+  poseOffHand(recipient);
+  recipient.lines[0].setAttribute('opacity',1);
+  recipient.arrival.setAttribute('stroke',colors[from]);
+  recipient.arrival.setAttribute('opacity',1);
+  deliveries.set(to,time);
+  lastDelivery=`Delivered to Journal ${journal(to)}: ${label}`;
+  icon.remove(); highlight.remove();
+  return true;
+}
+
+function draw() {
+  drawWriting();
+  for(const [to,started] of deliveries) {
+    const progress=(time-started)/1.25;
+    stations[to].arrival.setAttribute('opacity',Math.max(0,1-progress));
+    if(progress>=1)deliveries.delete(to);
+  }
+  const turns=new Map();
+  letters=letters.filter(parcel=>!advanceLetter(parcel,turns));
+  for(const [pulley,turn] of turns) {
+    pulley.angle=(pulley.angle+turn)%360;
+    pulley.rotor.setAttribute('transform',`rotate(${pulley.angle})`);
+  }
+  if(letters.length<3 && time>=next) {
+    if(dispatch()) {
+      advanceLetter(letters.at(-1),turns);
+      next=time+.66+random()*.4;
+    } else next=time+.18;
+  }
+}
+
+function drawWriting() {
+  for(const s of stations) {
+    // Give the next top line to a waiting receipt only after the current line feeds down.
+    if(s.receiptSlotAt!==null && time-s.receiptSlotAt>=receiptSlotTime) {
+      s.phase+=writingTime-receiptSlotTime;
+      s.receiptSlotAt=null;
+    }
+    const elapsed=(time+s.phase)/writingTime,index=Math.floor(elapsed);
+    if(index!==s.lastWrite) {
+      const receipt=s.waitingReceipt;
+      s.lastWrite=index;
+      s.waitingReceipt=null;
+      if(receipt) {
+        receipt.placedAt=time;
+        s.receiptSlotAt=time;
+      }
+      s.entries.unshift(receipt?receipt.entry:newEntry());
+      s.entries.length=s.lines.length;
+      paintEntries(s);
+      s.activeLength=s.lines[0].getTotalLength();
+      s.lines[0].setAttribute('stroke-dasharray',`${s.activeLength} ${s.activeLength}`);
+      s.lines[0].setAttribute('opacity',receipt?0:1);
+    }
+    const receiving=s.receiptSlotAt!==null;
+    const part=receiving?unit((time-s.receiptSlotAt)/receiptSlotTime):elapsed-index;
+    const feed=Math.max(0,(part-.76)/.24)*13;
+    const ink=(receiving?1:Math.min(1,part/.74))*s.activeLength;
+    s.lines.forEach((line,i) => line.setAttribute('transform',`translate(0 ${-6+i*13+feed})`));
+    s.lines[0].setAttribute('stroke-dashoffset',s.activeLength-ink);
+    const start=s.lines[0].getPointAtLength(0), tip=s.lines[0].getPointAtLength(ink);
+    const lift=Math.max(0,(part-.76)/.24), back=lift*lift*(3-2*lift);
+    const x=receiving?paper.x+start.x:paper.x+tip.x+(start.x-tip.x)*back;
+    const y=receiving?paper.y-6:paper.y-6+tip.y*(1-back)+feed*(1-back)-Math.sin(Math.PI*lift)*9;
+    // Lower the pen after the line is finished, then raise it once the offhand is clear.
+    const tuck=receiving
+      ? 1-ease(unit((time-s.receiptSlotAt-placementTime)/(receiptSlotTime-placementTime)))
+      : s.waitingReceipt ? ease(lift) : 0;
+    const wx=x+grip.x+(writer.x+29-x-grip.x)*tuck;
+    const wy=y+grip.y+(writer.y+34-y-grip.y)*tuck;
+    s.pen.setAttribute('transform',`translate(${wx-grip.x} ${wy-grip.y})`);
+    const sx=writer.x+21, sy=writer.y+17;
+    const dx=wx-sx, dy=wy-sy;
+    const ox=-14+8*tuck, oy=7-14*tuck;
+    // Flip the bend across the shoulder-to-grip line without moving either joint.
+    const projection=(ox*dx+oy*dy)/(dx*dx+dy*dy || 1);
+    const cx=wx+2*projection*dx-ox, cy=wy+2*projection*dy-oy;
+    const pose=`M${sx} ${sy} Q${cx} ${cy} ${wx} ${wy}`;
+    s.arm.forEach(layer => layer.setAttribute('d',pose));
+    s.head.setAttribute('transform',`rotate(${5+(x-paper.x)*.08} 0 -20)`);
+  }
+}
+let inView=false;
+function tick(stamp) {
+  if(last!==null) time+=Math.min(.05,(stamp-last)/1000);
+  last=stamp;
+  draw();
+  frame=requestAnimationFrame(tick);
+}
+function updatePlayback() {
+  cancelAnimationFrame(frame); frame=0; last=null;
+  if(inView && !reduced.matches && !document.hidden)frame=requestAnimationFrame(tick);
+}
+initialize();
+const observer=new IntersectionObserver(([entry]) => {
+  inView=entry.isIntersecting && entry.intersectionRatio>=.35;
+  updatePlayback();
+},{threshold:.35});
+observer.observe($('stage'));
+reduced.addEventListener('change',()=>{if(reduced.matches)initialize(); updatePlayback();});
+document.addEventListener('visibilitychange',updatePlayback);
+</script>
+</html>
