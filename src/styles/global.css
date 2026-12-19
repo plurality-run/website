@@ -57,7 +57,8 @@ img, svg { display: block; max-width: 100%; }
 .connection { fill: none; stroke: var(--color-copper); stroke-width: 1.5; }
 .endpoint { fill: var(--color-surface); stroke: var(--color-navy); stroke-width: 1.5; }
 .network-symbol { position: absolute; top: 50%; left: 50%; width: 43%; transform: translate(-50%, -50%); background: var(--color-surface); border-radius: 50%; }
-.network-symbol img { width: 100%; height: auto; }
+/* The artwork's junction sits at y=108 in its 240-unit frame. */
+.network-symbol img { display: block; width: 100%; height: auto; transform: translateY(5%); }
 .network-node { position: absolute; padding: 0.1rem 0.5rem; font-size: 0.8rem; font-weight: 600; line-height: 1.5; background: var(--color-surface); }
 .node-people { top: 17%; left: 13%; }
 .node-agents { top: 17%; right: 13%; }

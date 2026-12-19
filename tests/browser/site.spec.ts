@@ -20,12 +20,31 @@ for (const width of [320, 375, 768, 1280, 1440]) {
     await expect(page).toHaveURL(/#direction$/);
     await expect(page.getByRole('heading', { name: 'The web can be so much more' })).toBeInViewport();
     expect(errors).toEqual([]);
-    // No embedded frames yet; an in-page scan avoids an unnecessary second context.
-    await expect(page.locator('iframe')).toHaveCount(0);
+    const globe = page.locator('#foundations iframe');
+    await expect(page.locator('iframe')).toHaveCount(1);
+    await expect(globe).toHaveAttribute('title', 'Illustration of agents sharing entries across independent journals');
+    await globe.scrollIntoViewIfNeeded();
+    await expect(globe.contentFrame().locator('#stations > g')).toHaveCount(7);
+    expect(await globe.contentFrame().locator('#stage').evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
     const scan = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(scan.violations).toEqual([]);
   });
 }
+
+test('hero connections align with the three arms of the Plurality symbol', async ({ page }) => {
+  await page.goto('/');
+  const measured = await page.locator('.network-frame').evaluate((frame) => {
+    const lines = frame.querySelector('svg')!;
+    const center = new DOMPoint(210, 175).matrixTransform(lines.getScreenCTM()!);
+    const img = frame.querySelector('img')!.getBoundingClientRect();
+    const angles = Array.from(lines.querySelectorAll<SVGCircleElement>('.endpoint')).map((node) =>
+      Math.atan2(node.cy.baseVal.value - 175, node.cx.baseVal.value - 210) * 180 / Math.PI);
+    return { dx: img.x + img.width / 2 - center.x, dy: img.y + img.height * .45 - center.y, angles };
+  });
+  expect(Math.abs(measured.dx)).toBeLessThan(.1);
+  expect(Math.abs(measured.dy)).toBeLessThan(.1);
+  for (const [index, angle] of [-150, -30, 90].entries()) expect(measured.angles[index]).toBeCloseTo(angle, 5);
+});
 
 test('keyboard navigation starts with a working skip link', async ({ page }) => {
   await page.goto('/');
