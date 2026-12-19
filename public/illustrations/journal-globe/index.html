@@ -294,11 +294,7 @@ function packCopy(letter, station, progress) {
 }
 
 function dispatch() {
-  // A short route leaves time for the complete handoff without looping.
-  const {from,to,hops,nodes}=routes.reduce((best, candidate) => {
-    const length = route => route.hops.reduce((sum, edge) => sum+edge.length,0);
-    return length(candidate)<length(best) ? candidate : best;
-  });
+  const {from,to,hops,nodes}=routes[Math.floor(random()*routes.length)];
   const label=nodes.map(journal).join(' \u2192 ');
   const highlight=el($('route-highlight'),'path',{
     d:hops.map(({path})=>path.getAttribute('d')).join(' '),
@@ -410,10 +406,10 @@ function draw() {
     pulley.angle=(pulley.angle+turn)%360;
     pulley.rotor.setAttribute('transform',`rotate(${pulley.angle})`);
   }
-  if(time>=next) {
+  if(!letters.length && time>=next) {
     dispatch();
     advanceLetter(letters.at(-1),turns);
-    next=Infinity;
+    next=time+1;
   }
 }
 
@@ -468,19 +464,16 @@ function drawWriting() {
     s.head.setAttribute('transform',`rotate(${5+(x-paper.x)*.08} 0 -20)`);
   }
 }
-// With no playback controls, run once for less than five seconds of visible time.
-const duration=4.9;
 let inView=false;
 function tick(stamp) {
-  frame=0;
-  if(last!==null) time=Math.min(duration,time+Math.min(.05,(stamp-last)/1000));
+  if(last!==null) time+=Math.min(.05,(stamp-last)/1000);
   last=stamp;
   draw();
-  if(time<duration)frame=requestAnimationFrame(tick);
+  frame=requestAnimationFrame(tick);
 }
 function updatePlayback() {
   cancelAnimationFrame(frame); frame=0; last=null;
-  if(inView && !reduced.matches && !document.hidden && time<duration)frame=requestAnimationFrame(tick);
+  if(inView && !reduced.matches && !document.hidden)frame=requestAnimationFrame(tick);
 }
 initialize();
 const observer=new IntersectionObserver(([entry]) => {
