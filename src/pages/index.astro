@@ -42,16 +42,15 @@ const updates = await getPublishedUpdates();
       <div>
         <p class="eyebrow">OPEN FOUNDATIONS</p>
         <h2 id="foundations-heading">Introducing the <br />Synchronic Web</h2>
+        <div class="foundations-copy">
+          <p>The Synchronic Web is an open-source project for working together without having to use the same platform. You can run your own system and decide what to share.</p>
+          <p>We&rsquo;re building it so you can share more than a result. With the right evidence, someone else can rerun the computation that produced it and check whether your system&rsquo;s signed history agrees with what they saw before.</p>
+          <a class="text-link" href={site.links.syncWeb}>Explore the project on GitHub <Arrow /></a>
+        </div>
       </div>
-      <div class="foundations-copy">
-        <p>The Synchronic Web is an open-source project for working together without having to use the same platform. You can run your own system and decide what to share.</p>
-        <p>We&rsquo;re building it so you can share more than a result. With the right evidence, someone else can rerun the computation that produced it and check whether your system&rsquo;s signed history agrees with what they saw before.</p>
-        <a class="text-link" href={site.links.syncWeb}>Explore the project on GitHub <Arrow /></a>
-      </div>
+      <JournalGlobe />
     </div>
   </section>
-
-  <JournalGlobe />
 
   <ParticipationPaths />
 

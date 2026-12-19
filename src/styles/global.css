@@ -70,9 +70,9 @@ img, svg { display: block; max-width: 100%; }
 .web-gap-copy p + p { margin-top: var(--space-3); color: var(--color-ink); }
 .foundations-section { padding-block: var(--space-section); color: var(--color-on-dark); background: var(--color-navy); }
 .foundations-section :focus-visible { outline-color: var(--color-on-dark); }
-.foundations-content { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-6); }
+.foundations-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-6); }
 .foundations-content .eyebrow { color: var(--color-rose); margin-bottom: var(--space-3); }
-.foundations-copy { color: var(--color-muted-on-dark); font-size: 1.1rem; }
+.foundations-copy { margin-top: var(--space-3); color: var(--color-muted-on-dark); font-size: 1.1rem; }
 .foundations-copy p + p { margin-top: var(--space-3); }
 .text-link { display: inline-flex; gap: var(--space-2); align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; }
 .foundations-copy .text-link { margin-top: var(--space-3); color: var(--color-on-dark); }
