@@ -294,7 +294,11 @@ function packCopy(letter, station, progress) {
 }
 
 function dispatch() {
-  const {from,to,hops,nodes}=routes[Math.floor(random()*routes.length)];
+  // Reserve the sending and receiving robots, not the cables or relays.
+  const busyHands=new Set(letters.flatMap(({from,to})=>[from,to]));
+  const available=routes.filter(({from,to})=>!busyHands.has(from)&&!busyHands.has(to));
+  if(!available.length)return false;
+  const {from,to,hops,nodes}=available[Math.floor(random()*available.length)];
   const label=nodes.map(journal).join(' \u2192 ');
   const highlight=el($('route-highlight'),'path',{
     d:hops.map(({path})=>path.getAttribute('d')).join(' '),
@@ -406,10 +410,11 @@ function draw() {
     pulley.angle=(pulley.angle+turn)%360;
     pulley.rotor.setAttribute('transform',`rotate(${pulley.angle})`);
   }
-  if(!letters.length && time>=next) {
-    dispatch();
-    advanceLetter(letters.at(-1),turns);
-    next=time+1;
+  if(letters.length<3 && time>=next) {
+    if(dispatch()) {
+      advanceLetter(letters.at(-1),turns);
+      next=time+.66+random()*.4;
+    } else next=time+.18;
   }
 }
 
